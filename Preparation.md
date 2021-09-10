@@ -71,7 +71,7 @@ You are still allowed to put images to your ZIP file because Roadroller (current
 Once you've got `index.html` and assets you would like to put it into a ZIP file, but ordinary tools are known to be suboptimal:
 
 * Roadroller heavily exploits DEFLATE and requires a special treatment but stock tools are oblivious of that.
-* Some tools are even unable to set the compression level, so they are even inferior to some other stock tools. For example [yazl](https://github.com/thejoshwolfe/yazl) always compresses in the default level.
+* Some tools are unable to set the compression level, so they are even more inferior to some other stock tools. For example [yazl](https://github.com/thejoshwolfe/yazl) always compresses in the default level.
 
 Ordinary tools are however easier to integrate, so we recommend to make a ZIP file as you wish and then recompress it with external tools. We specifically recommend:
 
@@ -245,3 +245,37 @@ As you might have guessed, CLI arguments and API parameters are compatible to ea
 > **Exception:** If you see `-t text` (CLI) or `preferTextOverJs: true` (API) in the search result, it should be taken that the input type should be switched from `js` to `text` for the better compression. There is no direct option corresponding to them (yet).
 >
 > **Note:** You can do the same thing in the online demo, but we don't guarantee that the online demo is using the same version of Roadroller as you have (it might even be using an unreleased future version).
+
+## Pack a large array into strings
+
+Roadroller specifically models string literals for the JavaScript input, which improves the compression because characters in the typical code and in string literals have substantially different distributions. This is also why putting CSS and HTML into JS works; they don't adversely affect the compression of the JS code itself that much.
+
+For this reason, string packing can be used to guide Roadroller to assume a different distribution for quoted characters. Roadroller *can* compress a large data array a lot, but by doing so it affects the compression of neighboring JS code. String literals will instead affect the compression of neighboring string literals, which are relatively okay to do so.
+
+**Case study:** [Zzfx Music](https://github.com/keithclark/ZzFXM) uses a large amount of pattern data stored as nested JavaScript arrays. They can be converted to an array of packed strings for longer music. For example the original pattern data for *Sanxion* by Rob Hubbard is 11,445 bytes originally or 1,651 bytes after Roadroller (with the default parameters):
+
+```javascript
+[[
+[,-1,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,8,,,,,,8,,],
+[2,-1,,20,8,8,20,8,,8,,20,,8,20,8,,20,,20,8,8,20,8,,8,,20,,8,20,8,,8,,20,8,8,20,8,,8,,20,,8,20,8,,8,,20,8,8,20,8,,8,,20,,8,20,8,,20],
+[,1,32,22,22,32,32,22,32,27,32,22,22,32,32,22,32,32,32,22,22,32,32,22,32,27,32,22,22,32,32,22,32,32,32,22,22,32,32,22,32,27,32,22,22,32,32,22,32,32,32,22,22,32,32,22,32,22,32,22,22,32,32,22,32,32],
+...,
+[,-1,,22,22,,,22,,,,22,22,,,22,,,,22,22,,,22,,22,,22,22,,,22,,,,22,22,,,22,,22,,22,22,,,22,,,,22,22,,,22,,22,,22,22,,,22,,,],
+[3,-1,,,,,32,,,,,,,,32,,,,,,,,32,,,,,,,,32,,,,,,,,32,,,,,,,,32,,,,,,,,32,,,,,,,,32,,,,]
+]]
+```
+
+A [simple tool](https://jsfiddle.net/gv81dukb/) can be used to make it more Roadroller-friendly:
+
+```javascript
+[[
+[,-1,".&&&&&.&.&&&&&.&.&&&&&.&.&&&&&.&.&&&&&.&.&&&&&.&.&&&&&.&.&&&&&.&"],
+[2,-1,"&:..:.&.&:&.:.&:&:..:.&.&:&.:.&.&:..:.&.&:&.:.&.&:..:.&.&:&.:.&:"],
+[,1,"F<<FF<FAF<<FF<FFF<<FF<FAF<<FF<FFF<<FF<FAF<<FF<FFF<<FF<F<F<<FF<FF"],
+...,
+[,-1,"&<<&&<&&&<<&&<&&&<<&&<&<&<<&&<&&&<<&&<&<&<<&&<&&&<<&&<&<&<<&&<&&"],
+[3,-1,"&&&&F&&&&&&&F&&&&&&&F&&&&&&&F&&&&&&&F&&&&&&&F&&&&&&&F&&&&&&&F&&&"]
+]].map(p=>p.map(p=>[...p.pop()].map(b=>p.push((b=b.charCodeAt())<74?b-38:p.pop()+(b-72>>1)/(b&1?10:100)))&&p))
+```
+
+This compresses into 1,383 bytes after Roadroller with the same parameters. These parameters are by the way suboptimal for those inputs, but the latter is still about 1--200 bytes smaller even after optimization. Note that Roadroller is still doing a hard job to infer JavaScript array syntax and this transformation is only worthy for a large pattern data.
