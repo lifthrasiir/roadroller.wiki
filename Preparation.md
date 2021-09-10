@@ -51,7 +51,7 @@ Once you've put CSS and most HTML to JavaScript, your `index.html` template shou
 <script>/* compressed script here */</script>
 ```
 
-Not everything can be put into JavaScript in this way though, for example dynamically inserting `<meta name="viewport">` element might not work, and if you are into the search engine optimization `<meta name="description">` etc. should be also retained. But virtually everything that would be in `<body>` can go into JavaScript.
+Not everything can be put into JavaScript in this way though, for example dynamically inserting `<meta name="viewport">` element might not work in some browsers, and if you are into the search engine optimization `<meta name="description">` etc. should be also retained. But virtually everything that would be in `<body>` can go into JavaScript.
 
 ## Minimize the number of files in your ZIP file (for js13kGames)
 
@@ -136,7 +136,7 @@ As such, we recommend the following automated pipeline for js13kGames submission
 
 Roadroller has a large number of compression parameters that solely affect the compression ratio and don't affect the decompression speed or memory usage. The default parameters are known to work moderately well, but for the best compression you can search through other parameters.
 
-Fortunately you don't have to manually tune them; Roadroller provides an interface for the search. Depending on the input this can shave up to 5% of your precise bytes, so you should absolutely try the search if you can. The search is randomized, so it is also a good idea to try the search multiple times.
+Fortunately you don't have to manually tune them; Roadroller provides an interface for the search. Depending on the input this can shave up to 5% of your precious bytes, so you should absolutely try the search if you can. The search is randomized, so it is also a good idea to try the search multiple times.
 
 If you are using the CLI, you have already seen the search process like this:
 
