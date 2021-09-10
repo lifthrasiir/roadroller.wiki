@@ -136,7 +136,7 @@ As such, we recommend the following automated pipeline for js13kGames submission
 
 Roadroller has a large number of compression parameters that solely affect the compression ratio and don't affect the decompression speed or memory usage. The default parameters are known to work moderately well, but for the best compression you can search through other parameters.
 
-Fortunately you don't have to manually tune them; Roadroller provides an interface for the search. Depending on the input this can shave up to 5% of your precise bytes, so you should absolutely try the search if you can. The search is randomized, so it is also a good idea to try the search multiple times
+Fortunately you don't have to manually tune them; Roadroller provides an interface for the search. Depending on the input this can shave up to 5% of your precise bytes, so you should absolutely try the search if you can. The search is randomized, so it is also a good idea to try the search multiple times.
 
 If you are using the CLI, you have already seen the search process like this:
 
@@ -163,7 +163,7 @@ $ roadroller index.js -o out.js
 search done in 10.5s, use `-Zab32 -Zlr750 -Zmc4 -Zmd10 -Zpr14 -S0,1,2,3,6,7,13,21,42,50,393,489` to replicate: 10611 (estimated, 67.63% smaller)
 ```
 
-Note that the original estimated size was 10,663 bytes but it got optimized to 10,611 bytes. If you are willing to spend more time (read: a few minutes), you can give the `-O2` option (the default is, by the way, `-O1`).
+If you are willing to spend more time (read: a few minutes), you can give the `-O2` option. The default is, by the way, `-O1` and you can explicitly disable the search with `-O0` (which would result in 10,663 bytes in this case).
 
 ```
 $ roadroller index.js -o out.js -O2
@@ -180,7 +180,7 @@ $ roadroller index.js -o out.js -O2
 search done in 93.5s, use `-Zab33 -Zlr930 -Zmc4 -Zmd10 -S0,1,2,3,6,13,21,49,101,106,410,417` to replicate: 10605 (estimated, 67.65% smaller)
 ```
 
-Each search gives you the best parameters found, so you can directly put them into the command line to avoid further search. You can also run another search on top of them with explicit `-O2` options.
+Each search gives you the best parameters found, so you can directly put them into the command line to avoid further search. You can also run another search on top of them with an explicit `-O2` option.
 
 ```
 $ roadroller index.js -o out.js -Zab33 -Zlr930 -Zmc4 -Zmd10 -S0,1,2,3,6,13,21,49,101,106,410,417
