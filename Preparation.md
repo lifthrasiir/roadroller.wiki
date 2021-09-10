@@ -243,3 +243,5 @@ const options = {
 As you might have guessed, CLI arguments and API parameters are compatible to each other within the same version. You can for example search from the CLI and translate them into the API or vice versa.
 
 > **Exception:** If you see `-t text` (CLI) or `preferTextOverJs: true` (API) in the search result, it should be taken that the input type should be switched from `js` to `text` for the better compression. There is no direct option corresponding to them (yet).
+>
+> **Note:** You can do the same thing in the online demo, but we don't guarantee that the online demo is using the same version of Roadroller as you have (it might even be using an unreleased future version).
