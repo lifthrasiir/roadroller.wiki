@@ -180,7 +180,7 @@ $ roadroller index.js -o out.js -O2
 search done in 93.5s, use `-Zab33 -Zlr930 -Zmc4 -Zmd10 -S0,1,2,3,6,13,21,49,101,106,410,417` to replicate: 10605 (estimated, 67.65% smaller)
 ```
 
-Each search gives you the best parameters found, so you can directly put them into the command line to avoid further search. You can also run another search on top of them with an explicit `-O2` option.
+Each search gives you the best parameters found, so you can directly put them into the command line to avoid further search. You can also run another search on top of them with an explicit `-O2` option, or continuously search through better parameters with `-OO`. (You can stop the search at any point by pressing Ctrl-C.)
 
 ```
 $ roadroller index.js -o out.js -Zab33 -Zlr930 -Zmc4 -Zmd10 -S0,1,2,3,6,13,21,49,101,106,410,417
@@ -242,8 +242,6 @@ const options = {
 
 As you might have guessed, CLI arguments and API parameters are compatible to each other within the same version. You can for example search from the CLI and translate them into the API or vice versa.
 
-> **Exception:** If you see `-t text` (CLI) or `preferTextOverJs: true` (API) in the search result, it should be taken that the input type should be switched from `js` to `text` for the better compression. There is no direct option corresponding to them (yet).
->
 > **Note:** You can do the same thing in the online demo, but we don't guarantee that the online demo is using the same version of Roadroller as you have (it might even be using an unreleased future version).
 
 ## Pack a large array into strings
